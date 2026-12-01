@@ -9,7 +9,7 @@ export default function Home() {
             </h1>
             {/* Texto normal va en <p>, no en <h2>: los h2 son para subtítulos */}
             <p className={styles.texto}>
-                Universo Halo es un proyecto creado por fans para descubrir armas, naves y facciones
+                Universo Halo es un proyecto en <span className={styles.destacado}>DESARROLLO</span> por fans para descubrir armas, naves y facciones
                 de una forma más visual y atractiva. Reúne información basada en recursos de Halopedia
                 y la presenta mediante fichas con imágenes, descripciones y clasificaciones fáciles de
                 explorar.
