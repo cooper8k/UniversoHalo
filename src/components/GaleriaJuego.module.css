@@ -1,0 +1,143 @@
+/* =========================================================
+   CUADRÍCULA DE MINIATURAS
+   ========================================================= */
+.cuadricula {
+    display: grid;
+    /* Tantas columnas como quepan de mínimo 140px (en móvil, 2 columnas) */
+    grid-template-columns: repeat(auto-fill, minmax(min(45%, 140px), 1fr));
+    gap: 10px;
+}
+
+/* Cada miniatura es un botón cuadrado con la imagen recortada al centro */
+.miniatura {
+    aspect-ratio: 1; /* Cuadrada */
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 10px;
+    background: rgba(8, 15, 28, 0.6);
+    cursor: zoom-in;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.miniatura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta sin deformar */
+    display: block;
+}
+
+.miniatura:hover {
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+}
+
+.miniatura:focus-visible {
+    outline: 2px solid #bae6fd;
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   VISOR (dialog)
+   ========================================================= */
+.visor {
+    width: min(100vw - 32px, 1000px);
+    max-height: calc(100vh - 32px);
+    padding: 0;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    background: #0a1423;
+    color: #f8fafc;
+    overflow: hidden;
+}
+
+/* Fondo oscuro detrás del visor (lo crea el navegador con showModal) */
+.visor::backdrop {
+    background: rgba(2, 6, 14, 0.85);
+    backdrop-filter: blur(4px);
+}
+
+.contenidoVisor {
+    position: relative;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.imagenGrande {
+    display: block;
+    width: 100%;
+    max-height: calc(100vh - 160px); /* Deja espacio para la descripción */
+    object-fit: contain; /* Se ve completa, sin recortar */
+    background: #02060e;
+}
+
+.descripcion {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    color: #e2e8f0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.contador {
+    flex: 0 0 auto;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Botones redondos superpuestos a la imagen */
+.boton {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    border-radius: 50%;
+    background: rgba(10, 20, 35, 0.8);
+    color: #f8fafc;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.boton:hover {
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+}
+
+.boton:focus-visible {
+    outline: 2px solid #bae6fd;
+    outline-offset: 2px;
+}
+
+.cerrar {
+    top: 12px;
+    right: 12px;
+    font-size: 1.1rem;
+}
+
+/* Flechas centradas verticalmente sobre la imagen */
+.anterior,
+.siguiente {
+    top: calc((100% - 50px) / 2);
+}
+
+.anterior {
+    left: 12px;
+}
+
+.siguiente {
+    right: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .miniatura,
+    .boton {
+        transition: none;
+    }
+}

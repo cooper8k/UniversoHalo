@@ -1,0 +1,114 @@
+/* Cada sección desplegable: panel de vidrio como el resto de la página */
+.seccion {
+    background: rgba(13, 24, 42, 0.78);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+}
+
+.seccion[open] {
+    border-color: rgba(56, 189, 248, 0.6);
+}
+
+/* Fila clicable con el título de la sección */
+.cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    color: #f8fafc;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    /* Quita el triángulo por defecto del navegador */
+    user-select: none;
+}
+
+.cabecera::-webkit-details-marker {
+    display: none;
+    /* Lo mismo para Safari */
+}
+
+/* Nuestra propia flecha, que gira al abrir */
+.cabecera::after {
+    content: "▾";
+    color: #38bdf8;
+    font-size: 1.1rem;
+    transition: transform 0.25s ease;
+}
+
+.seccion[open] .cabecera::after {
+    transform: rotate(180deg);
+}
+
+.cabecera:hover {
+    background: rgba(56, 189, 248, 0.08);
+}
+
+.cabecera:focus-visible {
+    outline: 2px solid #bae6fd;
+    outline-offset: -2px;
+}
+
+/* Texto de la sección */
+.contenido {
+    padding: 4px 20px 20px;
+    border-top: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+.subtitulo {
+    margin: 20px 0 8px;
+    color: #60a5fa;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.parrafo {
+    margin: 0 0 12px;
+    color: #e2e8f0;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.lista {
+    margin: 0 0 12px;
+    padding-left: 22px;
+    color: #e2e8f0;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.lista li {
+    margin-bottom: 4px;
+}
+
+.lista li::marker {
+    color: #38bdf8;
+}
+
+.mensaje {
+    margin: 16px 0 0;
+    color: #cbd5e1;
+}
+
+.mensaje a {
+    color: #7dd3fc;
+}
+
+.error {
+    margin: 16px 0 0;
+    color: #f87171;
+    font-weight: bold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .seccion,
+    .cabecera::after {
+        transition: none;
+    }
+}

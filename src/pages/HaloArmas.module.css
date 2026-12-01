@@ -1,0 +1,269 @@
+/* Contenedor principal de la página */
+.contenedor {
+    width: min(100%, 1240px);
+    /* Limita el ancho máximo para que no se estire demasiado en pantallas grandes */
+    margin: 0 auto;
+    /* Centra el bloque horizontalmente en la pantalla */
+    padding: clamp(16px, 3vw, 28px);
+    /* Espacio interno alrededor del contenido */
+    font-family: sans-serif;
+    /* Tipografía limpia sin remates */
+}
+
+/* Barra que agrupa los menús desplegables (selectores) */
+.filtros {
+    display: flex;
+    /* Coloca los selectores uno al lado del otro */
+    justify-content: center;
+    /* Centra los selectores horizontalmente */
+    gap: 14px;
+    /* Separación entre cada selector */
+    margin-bottom: 28px;
+    /* Espacio inferior antes de empezar la cuadrícula de tarjetas */
+    flex-wrap: wrap;
+    /* Si la pantalla es pequeña (móvil), permite que bajen a la siguiente línea */
+}
+
+/* Estilo de los selectores (Facción y Tipo) */
+/* Título principal de cada sección (Arsenal / Flota) */
+.contenedor h2 {
+    color: #f8fafc;
+    text-align: center;
+    margin-bottom: 24px;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(56, 189, 248, 0.45);
+}
+
+/* Mensaje de error si falla la API */
+.error {
+    color: #f87171;
+    /* Color rojo claro legible sobre fondo oscuro */
+    text-align: center;
+    /* Centra el texto */
+    font-weight: bold;
+    /* Letra en negrita */
+}
+
+/* Cuadrícula responsiva donde se acomodan las tarjetas */
+.grid {
+    display: grid;
+    /* Activa el sistema de rejilla CSS Grid */
+    /* Crea tantas columnas como quepan de mínimo 290px y reparte el espacio sobrante por igual (1fr) */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 22px;
+    /* Espacio de separación entre tarjetas (filas y columnas) */
+}
+
+/* Tarjeta individual de cada arma o nave */
+.tarjeta {
+    position: relative;
+    /* Necesario para posicionar el brillo interno (::before) respecto a la tarjeta */
+    overflow: hidden;
+    /* Recorta cualquier elemento hijo que sobresalga (como el zoom de la imagen) */
+    background: rgba(13, 24, 42, 0.78);
+    /* Fondo oscuro translúcido */
+    backdrop-filter: blur(10px);
+    /* Efecto vidrio esmerilado sobre el fondo de pantalla */
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    /* Borde sutil azulado */
+    border-radius: 16px;
+    /* Esquinas redondeadas */
+    padding: 18px;
+    /* Espacio interno entre el borde y el contenido */
+    display: flex;
+    min-width: 0;
+    /* Usa Flexbox para apilar los elementos internos */
+    flex-direction: column;
+    /* Ordena imagen, título y textos en columna (de arriba a abajo) */
+    gap: 10px;
+    /* Separación vertical entre imagen, título, clasificación y descripción */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    /* Sombra oscura para dar sensación de profundidad */
+    /* Define qué propiedades se animan y con qué curva de velocidad al interactuar */
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+        /* Movimiento con frenado suave al final */
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+/* Capa invisible encima de la tarjeta que crea un destello de luz al pasar el mouse */
+.tarjeta::before {
+    content: "";
+    /* Obligatorio para que exista un pseudoelemento ::before */
+    position: absolute;
+    /* Se superpone libremente dentro de la tarjeta */
+    inset: 0;
+    /* Ocupa el 100% de arriba, abajo, izquierda y derecha de la tarjeta */
+    /* Crea un degradado circular azul desde la esquina superior derecha hacia transparente */
+    background: radial-gradient(circle at top right,
+            rgba(37, 99, 235, 0.28),
+            transparent 65%);
+    opacity: 0;
+    /* Empieza invisible */
+    transition: opacity 0.35s ease;
+    /* Aparece suavemente en 0.35 segundos */
+    pointer-events: none;
+    /* Evita que esta capa bloquee los clics o selección de texto de debajo */
+}
+
+/* Animación de la tarjeta al pasar el cursor por encima */
+.tarjeta:hover {
+    transform: translateY(-6px) scale(1.01);
+    /* Eleva la tarjeta 6px hacia arriba y la agranda un 1% */
+    background: rgba(16, 32, 56, 0.92);
+    /* Oscurece un poco más el fondo para mejorar el contraste */
+    border-color: #38bdf8;
+    /* Cambia el borde a celeste brillante */
+    /* Doble sombra: una amplia azul y otra más cercana tipo resplandor neón */
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35),
+        0 0 20px rgba(14, 165, 233, 0.25);
+}
+
+/* Hace visible el destello radial ::before cuando el cursor está sobre la tarjeta */
+.tarjeta:hover::before {
+    opacity: 1;
+}
+
+/* Imagen del arma o nave dentro de la tarjeta */
+.imagen {
+    width: 100%;
+    /* Ocupa todo el ancho disponible de la tarjeta */
+    height: 155px;
+    /* Altura fija para que todas las fotos tengan el mismo tamaño */
+    object-fit: cover;
+    /* Recorta la imagen proporcionalmente para llenar el espacio sin deformarla */
+    border-radius: 10px;
+    /* Esquinas redondeadas de la foto */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    /* Marco muy sutil alrededor de la foto */
+    transition: transform 0.4s ease;
+    /* Suaviza el efecto de acercamiento */
+}
+
+/* Hace un ligero zoom (3%) a la imagen cuando se pasa el mouse por la tarjeta */
+.tarjeta:hover .imagen {
+    transform: scale(1.03);
+}
+
+/* Nombre del arma o nave */
+.titulo {
+    margin: 4px 0 0;
+    /* Pequeño margen superior de 4px */
+    font-size: 1.15rem;
+    /* Tamaño de letra destacado */
+    font-weight: 700;
+    /* Negrita */
+    color: #60a5fa;
+    /* Azul celeste claro */
+    text-align: center;
+    /* Centrado */
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    /* Suaviza el brillo del texto */
+}
+
+/* Ilumina el título cuando se pasa el mouse sobre la tarjeta */
+.tarjeta:hover .titulo {
+    color: #93c5fd;
+    /* Celeste aún más claro */
+    text-shadow: 0 0 12px rgba(96, 165, 250, 0.6);
+    /* Resplandor luminoso detrás de las letras */
+}
+
+/* Texto de las categorías / clasificación */
+.clasificacion {
+    margin: 0;
+    /* Elimina márgenes por defecto del párrafo <p> */
+    font-size: 0.85rem;
+    /* Letra un poco más pequeña */
+    color: #cbd5e1;
+    /* Gris claro */
+    text-align: center;
+    /* Centrado */
+}
+
+/* Resalta en celeste la palabra en negrita "Clasificación:" */
+.clasificacion strong {
+    color: #38bdf8;
+}
+
+/* Párrafo resumen del arma o nave */
+.descripcion {
+    margin: 0;
+    /* Elimina márgenes por defecto del párrafo <p> */
+    font-size: 0.9rem;
+    /* Tamaño de lectura cómodo */
+    line-height: 1.5;
+    /* Interlineado amplio para que no se vean pegadas las líneas */
+    color: #e2e8f0;
+    /* Blanco grisáceo suave */
+    text-align: center;
+    /* Centrado */
+    overflow-wrap: anywhere;
+}
+
+.botonVerMas {
+    align-self: center;
+    min-height: 44px;
+    margin-top: auto;
+    padding: 9px 20px;
+    border: 1px solid rgba(56, 189, 248, 0.65);
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(14, 165, 233, 0.16));
+    color: #7dd3fc;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.botonVerMas:hover {
+    transform: translateY(-1px);
+    border-color: #38bdf8;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.38);
+}
+
+.botonVerMas:focus-visible {
+    outline: 2px solid #bae6fd;
+    outline-offset: 3px;
+}
+
+.botonVerMas:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .filtros {
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .contenedor h2 {
+        font-size: clamp(1.4rem, 6vw, 1.8rem);
+    }
+
+    .grid {
+        gap: 16px;
+    }
+
+    .tarjeta {
+        padding: 16px;
+    }
+
+    .botonVerMas {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta,
+    .imagen,
+    .titulo,
+    .botonVerMas {
+        transition: none;
+    }
+}

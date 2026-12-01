@@ -1,0 +1,23 @@
+:root {
+  --alto-navbar: 80px;
+}
+
+/* #root ocupa al menos toda la pantalla y apila su contenido en columna:
+   así el pie de página queda abajo del todo aunque la página tenga poco contenido */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.contenido {
+  flex: 1; /* El contenido crece y empuja el pie de página hacia abajo */
+  padding-top: var(--alto-navbar);
+}
+
+@media (max-width: 600px) {
+  :root {
+    /* En móvil la barra se apila: logo arriba y cápsula abajo */
+    --alto-navbar: 150px;
+  }
+}

@@ -1,0 +1,40 @@
+/* Al llamarse ".module.css", estas clases solo afectan a Home
+   (Vite les cambia el nombre para que no choquen con otras páginas). */
+.contenedor {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    padding: clamp(16px, 3vw, 28px);
+    text-align: center;
+}
+
+.titulo {
+    color: #60a5fa;
+    /* Cambia aquí el color del título */
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(56, 189, 248, 0.45);
+}
+
+.texto {
+    color: #e2e8f0;
+    /* Cambia aquí el color de los párrafos */
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.aviso {
+    margin-top: 28px;
+    color: #facc15;
+    /* Amarillo, como tenías el h3 */
+    font-size: 0.9rem;
+}
+
+/* "Halo" del título con el mismo estilo que el logo de la barra */
+.destacado {
+    font-family: "Orbitron", "Segoe UI", sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #38bdf8;
+    text-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+}

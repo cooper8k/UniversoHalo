@@ -1,0 +1,53 @@
+/* Franja inferior con el mismo estilo de vidrio oscuro que la barra de navegación */
+.pie {
+    margin-top: 48px;
+    padding: 28px 16px 32px;
+    background: rgba(8, 15, 28, 0.88);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.contenido {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.contenido p {
+    margin: 0 0 10px;
+}
+
+.contenido p:last-child {
+    margin-bottom: 0;
+}
+
+/* Primer aviso, un poco más visible */
+.destacado {
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+/* Aviso legal de Microsoft, en letra más pequeña */
+.legal {
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.contenido a {
+    color: #7dd3fc;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.contenido a:hover {
+    color: #bae6fd;
+}
+
+.contenido a:focus-visible {
+    outline: 2px solid #bae6fd;
+    outline-offset: 2px;
+    border-radius: 2px;
+}

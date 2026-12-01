@@ -1,0 +1,308 @@
+/* =========================================================
+   CONTENEDOR PRINCIPAL (LOGO + BARRA DE NAVEGACIÓN)
+   ========================================================= */
+.barra-contenedor {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: min(calc(100% - 24px), 1240px);
+    margin: 0 auto;
+    padding: 0 clamp(8px, 2vw, 20px);
+}
+
+/* LOGO: ícono + texto en una fila */
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 1 auto;
+    min-width: 0;
+    text-decoration: none; /* Quita el subrayado que Bootstrap pone a los enlaces */
+    /* Tamaño de letra fluido: crece con el ancho de la pantalla entre 1rem y 1.5rem */
+    font-size: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+/* El ícono mide un poco más que el texto (1.7 veces el tamaño de letra) */
+.marca-icono {
+    flex: 0 0 auto;
+    width: 1.7em;
+    height: 1.7em;
+    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55));
+}
+
+.marca-texto {
+    font-family: "Orbitron", "Segoe UI", sans-serif; /* Si Orbitron no carga, usa otra fuente */
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.marca-universo {
+    color: #f8fafc;
+}
+
+.marca-halo {
+    margin-left: 0.35em; /* Pequeño espacio entre las dos palabras */
+    color: #38bdf8;
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.7); /* Brillo celeste */
+}
+
+.marca:hover .marca-halo {
+    color: #7dd3fc;
+}
+
+.marca:focus-visible {
+    outline: 2px solid #bae6fd;
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+/* =========================================================
+   CÁPSULA HORIZONTAL DE NAVEGACIÓN
+   ========================================================= */
+.barra {
+    position: relative;
+    z-index: 110;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: stretch;
+    overflow: visible;
+    background: rgba(13, 24, 42, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 50px;
+    padding: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================================
+   PÍLDORA AZUL DESLIZANTE
+   ========================================================= */
+.indicador {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: calc((100% - 12px) / 3);
+    border-radius: 40px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.85),
+        0 0 40px rgba(14, 165, 233, 0.45);
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Posiciones exactas según la pestaña activa o en hover */
+.indicador[data-index="0"] {
+    transform: translateX(0);
+}
+
+.indicador[data-index="1"] {
+    transform: translateX(100%);
+}
+
+/* Compensa el padding derecho para que no sobresalga en "Juegos" */
+.indicador[data-index="2"] {
+    transform: translateX(calc(200% - 6px));
+}
+
+/* =========================================================
+   CADA ITEM DE NAVEGACIÓN (INICIO, EXPLORA, JUEGOS)
+   ========================================================= */
+.nav-item-contenedor {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 0;
+    min-width: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-item-contenedor.abierto {
+    z-index: 200;
+}
+
+/* Enlaces y botones encima de la píldora */
+.barra .nav-link,
+.boton-submenu {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 10px 10px;
+    border-radius: 40px;
+    text-decoration: none !important;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1.2;
+    transition: color 0.3s ease;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.barra .nav-link:hover,
+.barra .nav-link.activo,
+.boton-submenu:hover,
+.boton-submenu.activo {
+    color: #ffffff !important;
+}
+
+.flecha {
+    font-size: 0.72em;
+    opacity: 0.85;
+}
+
+/* =========================================================
+   SUBMENÚ DESPLEGABLE FLOTANTE (SUPERPUESTO)
+   ========================================================= */
+.submenu-flotante {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 220px;
+    background: rgba(10, 20, 35, 0.97);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
+
+    background: #0a1423;
+    z-index: 9999;
+}
+
+/* Acomoda el submenú de la última pestaña ("Juegos") hacia la derecha */
+.nav-item-contenedor:last-child .submenu-flotante {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+/* Puente invisible para no perder el hover al bajar el cursor */
+.submenu-flotante::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
+}
+
+.submenu-item {
+    display: block;
+    padding: 8px 14px;
+    color: #cbd5e1 !important;
+    text-decoration: none !important;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    text-align: left;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.submenu-item:hover,
+.submenu-item.sub-activo {
+    background: rgba(56, 189, 248, 0.18);
+    color: #38bdf8 !important;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 600px) {
+    .barra-contenedor {
+        flex-direction: column;
+        gap: 14px;
+        margin-block: 18px;
+    }
+
+    .marca {
+        font-size: 1.15rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .barra-contenedor {
+        padding-inline: 8px;
+    }
+
+    .barra .nav-link,
+    .boton-submenu {
+        font-size: 0.85rem;
+        padding: 9px 6px;
+    }
+
+    .nav-item-contenedor {
+        min-width: 82px;
+    }
+}
+
+/* Franja fija que difumina y oculta lo que pasa bajo la barra */
+.barra-velo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--alto-navbar) + 24px);
+    z-index: 900;
+    background: linear-gradient(to bottom,
+            rgba(8, 15, 28, 0.97) 0%,
+            rgba(8, 15, 28, 0.88) 65%,
+            rgba(8, 15, 28, 0) 100%);
+    /* sin backdrop-filter y sin mask-image */
+}
+
+/* =========================================================
+   NUEVO: SUBMENÚ CON GRUPOS (JUEGOS)
+   ========================================================= */
+/* Lista interna con scroll: si hay muchos juegos, el submenú no se sale de la pantalla */
+.submenu-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: min(70vh, 560px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Al llegar al final, no hace scroll a la página de atrás */
+}
+
+/* Título de cada grupo ("Saga principal", "Halo Wars"…) */
+.submenu-grupo {
+    padding: 10px 14px 4px;
+    color: #64748b;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+    /* No es clicable */
+}
+
+/* Separador sutil encima de cada grupo, excepto el primero */
+.submenu-grupo:not(:first-child) {
+    margin-top: 4px;
+    border-top: 1px solid rgba(56, 189, 248, 0.15);
+}
